@@ -31,7 +31,7 @@ require (
 	github.com/cosmos/ibc-go/v10 v10.5.0
 	github.com/cosmos/interchain-security/v7 v7.0.0-20250408210344-06e0dc6bf6d6
 	github.com/cosmos/tokenfactory v0.53.5
-	github.com/crypto-org-chain/cronos-store/store v0.0.0-00010101000000-000000000000
+	github.com/crypto-org-chain/cronos-store/store v0.0.0-20260429133114-826a90ed2665
 	github.com/golang/protobuf v1.5.4
 	github.com/google/gofuzz v1.2.0
 	github.com/gorilla/mux v1.8.1
@@ -290,15 +290,20 @@ require (
 )
 
 replace (
-	// memiavl integration: pull cosmos-sdk-ambros (cronos memiavl-compatible v0.53.x) from local working copy.
-	cosmossdk.io/store => ../cosmos-sdk-ambros/store
+	// memiavl integration: pin to ambros's cosmos-sdk fork (cronos memiavl-compatible
+	// v0.53.x patches cherry-picked onto upstream release/v0.53.x).
+	// The `store/` submodule needs its own per-submodule tag since cosmossdk.io/store
+	// is a separate Go module.
+	cosmossdk.io/store => github.com/ambroslabs/cosmos-sdk-ambros/store v1.1.2-memiavl.0
 	// Use cosmos keyring
 	github.com/99designs/keyring => github.com/cosmos/keyring v1.2.0
-	github.com/cosmos/cosmos-sdk => ../cosmos-sdk-ambros
+	github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros v0.53.7-memiavl.0
 
-	// memiavl integration: use the cronos-store memiavl + store integration from local working copy.
-	github.com/crypto-org-chain/cronos-store/memiavl => ../cronos-store/memiavl
-	github.com/crypto-org-chain/cronos-store/store => ../cronos-store/store
+	// cronos-store has no tags upstream, so we pin via pseudo-version against a
+	// specific commit. The memiavl replace also overrides the v0.0.4 tag reference
+	// in cronos-store/store/go.mod's own require list -- that tag doesn't exist
+	// upstream, so without this replace `go mod` fails to resolve.
+	github.com/crypto-org-chain/cronos-store/memiavl => github.com/crypto-org-chain/cronos-store/memiavl v0.0.0-20260429133114-826a90ed2665
 
 	// TODO: remove it: https://github.com/cosmos/cosmos-sdk/issues/13134
 	github.com/dgrijalva/jwt-go => github.com/golang-jwt/jwt/v4 v4.4.2
