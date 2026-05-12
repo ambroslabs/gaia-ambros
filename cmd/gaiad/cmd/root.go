@@ -56,6 +56,8 @@ import (
 	wasmkeeper "github.com/CosmWasm/wasmd/x/wasm/keeper"
 	wasmtypes "github.com/CosmWasm/wasmd/x/wasm/types"
 
+	memiavlstore "github.com/crypto-org-chain/cronos-store/store"
+
 	gaia "github.com/cosmos/gaia/v27/app"
 )
 
@@ -365,6 +367,19 @@ func (a appCreator) newApp(
 		baseapp.SetSnapshot(snapshotStore, snapshotOptions),
 		baseapp.SetIAVLCacheSize(cast.ToInt(appOpts.Get(server.FlagIAVLCacheSize))),
 	}
+
+	homePath := cast.ToString(appOpts.Get(flags.FlagHome))
+	chainIDStr := cast.ToString(appOpts.Get(flags.FlagChainID))
+	baseappOptions = memiavlstore.SetupMemIAVL(
+		logger,
+		homePath,
+		appOpts,
+		false, // sdk46Compact: cosmoshub is sdk v0.47+
+		true,  // supportExportNonSnapshotVersion
+		cast.ToInt(appOpts.Get(server.FlagIAVLCacheSize)),
+		chainIDStr,
+		baseappOptions,
+	)
 
 	return gaia.NewGaiaApp(
 		logger,
