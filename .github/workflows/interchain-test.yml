@@ -83,7 +83,7 @@ jobs:
 
       - name: Post pending status
         if: steps.get-metadata.outputs.pr_head_sha != ''
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.repos.createCommitStatus({
@@ -200,7 +200,7 @@ jobs:
     runs-on: depot-ubuntu-22.04-4
     steps:
       - name: Set commit status
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const testJob = context.payload.workflow_run ||
