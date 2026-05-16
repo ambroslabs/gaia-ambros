@@ -28,4 +28,4 @@ replace github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros 
 // Patched tendermint v0.34.8 (sourced from cometbft's preserved history)
 // with the Handshake replay-from-genesis fix.
 // See ambroslabs/cometbft-ambros#v0.34.8-handshake-replay.
-replace github.com/tendermint/tendermint => github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516072326-16d1447afe69
+replace github.com/tendermint/tendermint => github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516074450-25712a45467c

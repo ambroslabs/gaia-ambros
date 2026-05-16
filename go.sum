@@ -53,8 +53,8 @@ github.com/alecthomas/units v0.0.0-20151022065526-2efee857e7cf/go.mod h1:ybxpYRF
 github.com/alecthomas/units v0.0.0-20190717042225-c3de453c63f4/go.mod h1:ybxpYRFXyAe+OPACYpWeL0wqObRcbAqCMya13uyzqw0=
 github.com/alecthomas/units v0.0.0-20190924025748-f65c72e2690d/go.mod h1:rBZYJk541a8SKzHPHnH3zbiI+7dagKZ0cgpgrD7Fyho=
 github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156/go.mod h1:Cb/ax3seSYIx7SuZdm2G2xzfwmv3TPSk2ucNfQESPXM=
-github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516072326-16d1447afe69 h1:RbCwiQRNZ5Q73HajRstjA9SFalLNFCh+oI+yoOv/Pss=
-github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516072326-16d1447afe69/go.mod h1:JVuu3V1ZexOaZG8VJMRl8lnfrGw6hEB2TVnoUwKRbss=
+github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516074450-25712a45467c h1:mNyoJ4ftCpUVvLUmAra3NOjtcbbGkzSFsHaNWVtTQTw=
+github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516074450-25712a45467c/go.mod h1:JVuu3V1ZexOaZG8VJMRl8lnfrGw6hEB2TVnoUwKRbss=
 github.com/ambroslabs/cosmos-sdk-ambros v0.42.1-0.20260516072418-cf00cf49b33a h1:aRvvEdPE1tj/r5vfJ/yR/vtyrFSJ5AxmfL37YLXlaXg=
 github.com/ambroslabs/cosmos-sdk-ambros v0.42.1-0.20260516072418-cf00cf49b33a/go.mod h1:xiLp1G8mumj82S5KLJGCAyeAlD+7VNomg/aRSJV12yk=
 github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
