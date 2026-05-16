@@ -17,3 +17,9 @@ require (
 replace google.golang.org/grpc => google.golang.org/grpc v1.33.2
 
 replace github.com/gogo/protobuf => github.com/regen-network/protobuf v1.3.3-alpha.regen.1
+
+// Patched cosmos-sdk v0.42.4 with the cachekv interleaved-iter+insertion
+// O(n^2) fix backported from PR #10026. Without this, InitGenesis on
+// cosmoshub-4's ~300k accounts takes 2-3 hours instead of 5-15 minutes.
+// See ambroslabs/cosmos-sdk-ambros#v0.42.4-init-genesis-perf.
+replace github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros v0.42.5-0.20260516063239-f4f0c3dc5a5d
