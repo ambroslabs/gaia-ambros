@@ -20,3 +20,12 @@ require (
 replace google.golang.org/grpc => google.golang.org/grpc v1.33.2
 
 replace github.com/gogo/protobuf => github.com/regen-network/protobuf v1.3.3-alpha.regen.1
+
+// Patched cosmos-sdk v0.42.0 with cachekv #10026 backport.
+// See ambroslabs/cosmos-sdk-ambros#v0.42.0-init-genesis-perf.
+replace github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros v0.42.1-0.20260516072418-cf00cf49b33a
+
+// Patched tendermint v0.34.8 (sourced from cometbft's preserved history)
+// with the Handshake replay-from-genesis fix.
+// See ambroslabs/cometbft-ambros#v0.34.8-handshake-replay.
+replace github.com/tendermint/tendermint => github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516072326-16d1447afe69
