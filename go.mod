@@ -25,9 +25,9 @@ replace github.com/gogo/protobuf => github.com/regen-network/protobuf v1.3.3-alp
 // backport (store/memiavl, store/memiavlstore, store/memiavlrootmulti,
 // baseapp.SetCommitMultiStore option).
 // See ambroslabs/cosmos-sdk-ambros#v0.42.0-memiavl.
-replace github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros v0.42.1-0.20260516092321-5de30ceb52b4
+replace github.com/cosmos/cosmos-sdk => github.com/ambroslabs/cosmos-sdk-ambros v0.42.1-0.20260516143239-0b5ad9c27a3d
 
 // Patched tendermint v0.34.8 (sourced from cometbft's preserved history)
 // with the Handshake replay-from-genesis fix.
-// See ambroslabs/cometbft-ambros#v0.34.8-handshake-replay.
-replace github.com/tendermint/tendermint => github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516074450-25712a45467c
+// See ambroslabs/cometbft-ambros#v0.34.9-handshake-replay.
+replace github.com/tendermint/tendermint => github.com/ambroslabs/cometbft-ambros v0.34.9-0.20260516113713-3d2d5cc01390
